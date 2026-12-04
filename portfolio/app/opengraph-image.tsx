@@ -16,17 +16,17 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#14213d",
-          color: "#f6f3ec",
+          background: "linear-gradient(135deg, #f9d9cf 0%, #e9cfe6 50%, #c6b6e8 100%)",
+          color: "#2b1b2e",
           fontFamily: "Georgia, serif",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 6, color: "#8fb0ee" }}>PORTFOLIO</div>
+        <div style={{ fontSize: 28, letterSpacing: 6, color: "#b23a62" }}>PORTFOLIO</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.05 }}>{profile.name}</div>
-          <div style={{ marginTop: 24, fontSize: 38, color: "#c9d3ea" }}>{profile.role}</div>
+          <div style={{ marginTop: 24, fontSize: 38, color: "#4a3350" }}>{profile.role}</div>
         </div>
-        <div style={{ fontSize: 28, color: "#9aa3b8" }}>Flutter · React · Node.js · PostgreSQL</div>
+        <div style={{ fontSize: 28, color: "#6c5c6b" }}>Flutter · Dart · Node.js · PostgreSQL · Phnom Penh</div>
       </div>
     ),
     size,

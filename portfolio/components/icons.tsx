@@ -62,3 +62,49 @@ export const PinIcon = ({ className }: IconProps) => (
     <circle cx="12" cy="9.5" r="2.5" />
   </svg>
 );
+
+export const ArrowUpRightIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M7 17L17 7M8 7h9v9" />
+  </svg>
+);
+
+export const HomeIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" />
+  </svg>
+);
+
+export const UserIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <circle cx="12" cy="8.5" r="3.5" />
+    <path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5" />
+  </svg>
+);
+
+export const PhoneIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <rect x="6.5" y="2.5" width="11" height="19" rx="3" />
+    <path d="M10.5 18.5h3" />
+  </svg>
+);
+
+export const TicketIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z" />
+    <path d="M14 6v12" strokeDasharray="2 2" />
+  </svg>
+);
+
+export const CopyIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <rect x="8.5" y="8.5" width="12" height="12" rx="2.5" />
+    <path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5" />
+  </svg>
+);
+
+export const CheckIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+);
