@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "ignorePaths": ["node_modules", ".next", "package-lock.json"],
+  "words": [
+    "BongKert",
+    "CADT",
+    "CINEMATE",
+    "DasTern",
+    "Flowershop",
+    "Fraunces",
+    "Khoding",
+    "Pich",
+    "Pouk",
+    "Reap",
+    "Siem",
+    "Sophal",
+    "Taingchhay"
+  ]
+}
