@@ -1,81 +1,54 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter } from "next/font/google";
+import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = `${profile.name} | ${profile.role}`;
+const description = `${profile.name} is a Software Engineering student at CADT in Phnom Penh, building mobile and full-stack apps with Flutter, React, Node.js and PostgreSQL.`;
 
 export const metadata: Metadata = {
-  title: "John Doe | Full Stack Developer",
-  description:
-    "Portfolio of John Doe — a full-stack developer specializing in modern web applications with React, Next.js, and TypeScript.",
-  keywords: [
-    "full stack developer",
-    "react developer",
-    "next.js",
-    "typescript",
-    "portfolio",
-    "web developer",
-  ],
-  authors: [{ name: "John Doe" }],
-  openGraph: {
-    title: "John Doe | Full Stack Developer",
-    description:
-      "Portfolio of John Doe — a full-stack developer specializing in modern web applications with React, Next.js, and TypeScript.",
-    url: "https://yourdomain.com",
-    siteName: "John Doe Portfolio",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "John Doe | Full Stack Developer",
-    description:
-      "Portfolio of John Doe — a full-stack developer specializing in modern web applications.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  authors: [{ name: profile.name }],
+  openGraph: { title, description, siteName: profile.name, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-// JSON-LD structured data
-const jsonLd = {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1220" },
+  ],
+};
+
+const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "John Doe",
-  url: "https://yourdomain.com",
-  jobTitle: "Full Stack Developer",
-  sameAs: [],
-};
+  name: profile.name,
+  jobTitle: profile.role,
+  email: profile.email,
+  url: siteUrl,
+  sameAs: [profile.github],
+  alumniOf: "Cambodia Academy of Digital Technology",
+  address: { "@type": "PostalAddress", addressLocality: "Phnom Penh", addressCountry: "KH" },
+}).replace(/</g, "\\u003c");
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Runs before first paint so the saved or system theme applies without a flash.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${inter.variable}`}>
       <head>
-        <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#06b6d4" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
