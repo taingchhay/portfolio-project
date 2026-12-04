@@ -1,32 +1,27 @@
-"use client";
-
-import ThemeProvider from "./components/ThemeProvider";
-import Navbar from "./components/Navbar";
-import HeroSection from "./components/HeroSection";
-import AboutSection from "./components/AboutSection";
-import SkillsSection from "./components/SkillsSection";
-import ExperienceSection from "./components/ExperienceSection";
-import ProjectsSection from "./components/ProjectsSection";
-import TestimonialsSection from "./components/TestimonialsSection";
-import ContactSection from "./components/ContactSection";
-import Footer from "./components/Footer";
-import BackToTopButton from "./components/BackToTopButton";
+import About from "@/components/About";
+import Beyond from "@/components/Beyond";
+import Contact from "@/components/Contact";
+import Experience from "@/components/Experience";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
 
 export default function Home() {
   return (
-    <ThemeProvider>
-      <Navbar />
+    <>
+      <Header />
       <main>
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <TestimonialsSection />
-        <ContactSection />
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Beyond />
+        <Contact />
       </main>
       <Footer />
-      <BackToTopButton />
-    </ThemeProvider>
+    </>
   );
 }
