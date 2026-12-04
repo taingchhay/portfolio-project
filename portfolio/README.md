@@ -15,13 +15,13 @@ npm run lint
 
 ```
 app/          layout, page, global styles, SEO routes (robots, sitemap, OG image, icon)
-components/   one file per page section, plus Header, ThemeToggle, Section, icons
+components/   one file per page section, plus Header, LockScreen, Screens (project mockups), Art (backdrop, lotus), icons
 data/         profile.ts: all the content (edit this to change the site)
 lib/          site.ts: resolves the public site URL
 public/       profile.png
 ```
 
-All text lives in `data/profile.ts`. Components only render it.
+All text lives in `data/profile.ts`. Components only render it. Set `shopUrl` there to show the "Visit the live shop" button on the Flowershop project.
 
 ## Configuration
 

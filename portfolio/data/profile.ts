@@ -1,11 +1,12 @@
 export const profile = {
   name: "Sophal Taingchhay",
-  role: "Software Engineering Intern",
+  firstName: "Sophal",
+  role: "Mobile Developer",
   location: "Phnom Penh, Cambodia",
   email: "sophaltangchhay@gmail.com",
   github: "https://github.com/taingchhay",
   status: "Open to a four-month internship",
-  headline: "I build software that stays correct when things go wrong.",
+  headline: "I build mobile apps that feel gentle on the surface and hold up underneath.",
   now: "Car-Shop App: Flutter, Node.js and PostgreSQL",
   vision:
     "I want to build software people in Cambodia can rely on: simple on the surface, correct underneath, and made by teams that teach each other along the way.",
@@ -34,13 +35,15 @@ export const profile = {
   ],
 } as const;
 
+// Paste the live Flowershop URL here. While it is empty the project shows "Link coming soon" instead of a button.
+export const shopUrl: string = "";
+
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Beyond", href: "#beyond" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "#top", icon: "home" },
+  { label: "About", href: "#about", icon: "about" },
+  { label: "Work", href: "#work", icon: "work" },
+  { label: "Journey", href: "#journey", icon: "journey" },
+  { label: "Contact", href: "#contact", icon: "contact" },
 ] as const;
 
 export const skills = [
@@ -91,7 +94,8 @@ export const projects = [
       "Building a full-stack car dealership app with a REST API and a PostgreSQL database.",
       "Implemented safe car reservations using database transactions to prevent double booking.",
     ],
-    featured: true,
+    screen: "car",
+    link: null,
   },
   {
     title: "DasTern Mobile App",
@@ -100,7 +104,8 @@ export const projects = [
     period: "Jan 2025 – Mar 2025",
     stack: ["Flutter", "Dart"],
     points: ["Developed app screens with a focus on a clear, high-quality UX."],
-    featured: false,
+    screen: "dastern",
+    link: null,
   },
   {
     title: "Flowershop Management Web",
@@ -112,7 +117,8 @@ export const projects = [
       "Built the shop, cart, checkout, order and shipping-address pages.",
       "Built an admin dashboard for managing flowers and orders.",
     ],
-    featured: false,
+    screen: "shop",
+    link: shopUrl,
   },
 ] as const;
 

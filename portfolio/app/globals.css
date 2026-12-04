@@ -1,25 +1,37 @@
 @import "tailwindcss";
 
-/* Palette: warm paper and deep ink, with the blue used on the CV as the one accent. */
+/* Palette: warm shell paper, plum ink, one rose accent; lilac, peach and sage only appear in the painted backdrop. */
 :root {
-  --paper: #f6f3ec;
-  --surface: #fbf9f4;
-  --ink: #14213d;
-  --muted: #5b6478;
-  --line: #d9d4c7;
-  --accent: #2f5fb3;
-  --accent-soft: #e4ebf7;
+  --paper: #f7f1ea;
+  --surface: #fffaf5;
+  --ink: #2b1b2e;
+  --muted: #6c5c6b;
+  --line: #e7dad1;
+  --rose: #b23a62;
+  --rose-soft: #f6dde3;
+  --lilac: #c9b8ec;
+  --peach: #f6c9ab;
+  --sage: #b9d0b3;
+  --glass: rgb(255 255 255 / 0.48);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 24px 60px -24px rgb(84 38 66 / 0.28);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --paper: #0d1220;
-  --surface: #131a2c;
-  --ink: #ece8df;
-  --muted: #9aa3b8;
-  --line: #263049;
-  --accent: #8fb0ee;
-  --accent-soft: #1a2640;
+  --paper: #150e18;
+  --surface: #1f1524;
+  --ink: #f4ebe6;
+  --muted: #b5a4b2;
+  --line: #35283c;
+  --rose: #f28dab;
+  --rose-soft: #3b1f2d;
+  --lilac: #4b3a78;
+  --peach: #6e3a3c;
+  --sage: #2f4a3c;
+  --glass: rgb(255 255 255 / 0.06);
+  --glass-edge: rgb(255 255 255 / 0.16);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 24px 60px -24px rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }
 
@@ -29,44 +41,88 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-lilac: var(--lilac);
+  --color-peach: var(--peach);
+  --color-sage: var(--sage);
   --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.7;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--rose);
   color: var(--paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--rose);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 
-/* Architectural grid behind the hero, fading out toward the edges. */
-.blueprint {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%);
-  opacity: 0.55;
+/* Fraunces at its softest: rounder terminals read warmer without losing editorial weight. */
+.soft {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+/* Frosted glass. The brighter top edge is what makes it read as glass, not a see-through box. */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-bottom-color: color-mix(in srgb, var(--glass-edge) 40%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* Bars that sit over moving content need more body than decorative glass to stay readable. */
+.glass-solid {
+  --glass: color-mix(in srgb, var(--paper) 82%, transparent);
+}
+
+/* Paper grain over the painted backdrop so the gradients feel printed, not digital. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="dark"] .grain {
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+
+/* Ticket edges: semicircle bites cut where the stub tears off. ticket-y bites the left and right sides at
+   height --tear; ticket-x bites the top and bottom at width --tear-x. */
+@utility ticket-y {
+  mask:
+    radial-gradient(circle 14px at 0 var(--tear, 50%), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% var(--tear, 50%), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+@utility ticket-x {
+  mask:
+    radial-gradient(circle 14px at var(--tear-x, 50%) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 14px at var(--tear-x, 50%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+@utility ticket-none {
+  mask: none;
 }
 
 /* The theme toggle shows the icon for the theme you would switch to. */
@@ -86,10 +142,50 @@ body {
   }
 }
 
+@keyframes drift {
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.06);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes notify {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .rise {
-    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--delay, 0s);
+  }
+
+  .notify {
+    animation: notify 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .drift {
+    animation: drift 18s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2.4s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0.4s);
   }
 
   /* Scroll reveal in pure CSS; browsers without view timelines just show the content. */
@@ -97,7 +193,7 @@ body {
     .reveal {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry 30%;
     }
   }
 }
